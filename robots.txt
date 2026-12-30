@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pixelatedcomands.netlify.app/sitemap.xml

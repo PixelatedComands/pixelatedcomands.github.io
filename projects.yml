@@ -1,0 +1,23 @@
+# Add a project by copying a block below. Projects appear in file order.
+# title and description are required. url is optional.
+# Set home: true to also show the project on the home page.
+- title: MC Item Builder
+  description: Create custom Minecraft items and generate the /give command to spawn them in game.
+  url: https://mcitembuilder.netlify.app
+
+- title: Fleshie
+  description: A Minecraft RPG made with Skript, with bosses, mobs, and a body modification system.
+  home: true
+
+- title: Ouushii
+  description: A Minecraft Server with ragdolls, guns, custom blocks, and experiments of mine. Not owned by me.
+  home: true
+
+- title: Comm
+  description: A private Python project that aims to recreate the ability of a Claude Agent for free by using several free APIs as well as a ollama fall-back in an agent loop.
+  home: true
+
+- title: AERIS
+  description: An old private Python project that acted as an API for other projects to commit Windows actions more easily.
+  home: false
+

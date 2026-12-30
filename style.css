@@ -1,0 +1,224 @@
+@font-face {
+    font-family: 'Cascadia Code';
+    src: url('fonts/cascadiacode/cascadiacode-light.ttf') format('truetype');
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Spline Sans Mono';
+    src: url('fonts/splinesansmono/splinesansmono-regular.ttf') format('truetype');
+    font-display: swap;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #131313;
+    color: #e4e0e5;
+    font: 1rem/1.65 'Spline Sans Mono', monospace;
+}
+
+.page-top {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    min-height: 725px;
+    background: linear-gradient(#000b, #000b), url('img/thumbnail.jpg') center / cover;
+}
+
+.nav-bar {
+    padding: 1.25rem clamp(1rem, 12vw, 12rem);
+}
+
+.nav-bar ul {
+    display: flex;
+    align-items: flex-start;
+    gap: .75rem clamp(1rem, 4vw, 3rem);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-bar li:first-child { margin-right: auto; }
+
+a { color: #fff0a3; }
+
+.nav-bar a {
+    text-decoration: none;
+    text-underline-offset: .4em;
+}
+
+.nav-bar a[aria-current="page"] { text-decoration: underline; }
+
+.main-header {
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    gap: clamp(2rem, 9vw, 7rem);
+    padding: clamp(6rem, 12vw, 11rem) 1rem 3rem;
+}
+
+.header-actions {
+    display: flex;
+    gap: clamp(1rem, 3vw, 2.5rem);
+}
+
+.header-actions a {
+    min-width: 110px;
+    padding: .45rem 1rem;
+    border-radius: 2rem;
+    background: #ffed78;
+    color: #1d1d1d;
+    text-align: center;
+    text-decoration: none;
+}
+
+a:focus-visible {
+    outline: 2px solid #ffed78;
+    outline-offset: 5px;
+}
+
+h1, h2, h3 {
+    color: #faf6fb;
+    line-height: 1.2;
+    margin: 0;
+    font-family: 'Cascadia Code', monospace;
+}
+
+h1 {
+    place-self: center;
+    text-align: center;
+    font-size: clamp(1.5rem, 7vw, 4.5rem);
+}
+
+h2 { font-size: clamp(1.5rem, 4vw, 2.25rem); }
+h3 { font-size: 1.35rem; }
+p { margin: .75rem 0 0; }
+
+.section {
+    width: min(100% - 2rem, 64rem);
+    margin-inline: auto;
+    padding-block: clamp(1.75rem, 5vw, 3.25rem);
+}
+
+.home-about {
+    --profile-size: clamp(8rem, 18vw, 11rem);
+    position: relative;
+    padding-top: calc(var(--profile-size) / 2 + 1.25rem);
+    padding-inline: clamp(1rem, 4vw, 2.5rem);
+    background: linear-gradient(#151515c0, #151515c0), url('img/banner.jpg') center / cover;
+}
+
+.pfp {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: var(--profile-size);
+    height: auto;
+}
+
+.about-details { display: grid; gap: 1.5rem; }
+.emoji-list { padding-inline-start: 1.25rem; overflow-wrap: anywhere; }
+
+.project-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+    margin-top: 1.25rem;
+}
+
+.project-status, .project-more { padding-block: 0; }
+
+.project-group + .project-group {
+    border-top: 1px solid #333;
+}
+
+.project {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(1.15rem, 3vw, 1.75rem);
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: .65rem;
+}
+
+.text-link {
+    display: inline-block;
+    margin-top: 1.25rem;
+    text-underline-offset: .22em;
+}
+
+.project .text-link {
+    margin-top: auto;
+    padding-top: 1.25rem;
+}
+
+#contact { text-align: center; }
+
+.example-2 {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+}
+
+.icon-content { position: relative; }
+.icon-content a {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid #444;
+    border-radius: 50%;
+}
+
+.tooltip {
+    visibility: hidden;
+    position: absolute;
+    width: max-content;
+    max-width: 12rem;
+    overflow-wrap: anywhere;
+    inset: auto auto 100% 0;
+    padding: .25rem .5rem;
+    background: #292929;
+    font-size: .8rem;
+}
+
+.icon-content:hover .tooltip,
+.icon-content:focus-within .tooltip { visibility: visible; }
+
+footer {
+    background: #101011;
+    text-align: center;
+    padding: 1.5rem 1rem;
+}
+
+footer p { margin: 0; }
+
+@media (min-width: 48rem) {
+    .home-about { padding-top: clamp(1.75rem, 5vw, 3.25rem); }
+
+    .home-about .about-details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: calc(var(--profile-size) + clamp(3rem, 6vw, 5rem));
+    }
+}
+
+@media (max-width: 48rem) {
+    .page-top { min-height: 36rem; }
+    .nav-bar ul { display: grid; grid-template-columns: 1fr auto; }
+    .nav-bar li:first-child { grid-row: span 2; }
+    .header-actions { flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .main-header { animation: appear 420ms ease-out both; }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
